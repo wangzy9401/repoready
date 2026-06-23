@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "repoready"
+version = "0.1.0"
+description = "A local-first launch readiness scorecard for open-source repositories."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "RepoReady Contributors" }
+]
+keywords = [
+  "github",
+  "open-source",
+  "developer-tools",
+  "cli",
+  "ai-agents",
+  "repository-audit",
+  "readme"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Utilities"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/wangzy9401/repoready"
+Repository = "https://github.com/wangzy9401/repoready"
+Issues = "https://github.com/wangzy9401/repoready/issues"
+
+[project.scripts]
+repoready = "repoready.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/repoready"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
